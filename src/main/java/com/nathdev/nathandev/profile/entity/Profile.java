@@ -17,7 +17,11 @@ public class Profile {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private String title;
+    @Column(name = "title_fr", unique = true)
+    private String titleFr;
+
+    @Column(name = "title_en", unique = true)
+    private String titleEn;
 
     private Integer experience;
 

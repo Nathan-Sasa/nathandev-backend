@@ -69,6 +69,7 @@ public class TechnologyCategoryServiceTest {
 
         // Assert - Vérification
         assertNotNull(response);
+        assertEquals(1L, response.id());
         assertEquals("Frontend", response.name());
         assertEquals("frontend", response.slug());
         assertEquals(

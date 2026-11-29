@@ -42,6 +42,14 @@ public class MeService {
         return toResponse(savedBio, language);
     }
 
+    public MeResponse getMe(Language language) {
+
+        Me me = meRepository.findByFeature(true)
+                .orElseThrow(() -> new RequestNotValidException("Informations on feature not found"));
+
+        return toResponse(me, language);
+    }
+
 
 
     public MeResponse toResponse(Me bio, Language lang){
