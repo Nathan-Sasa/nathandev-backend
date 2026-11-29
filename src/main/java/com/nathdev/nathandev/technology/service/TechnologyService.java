@@ -6,8 +6,6 @@ import lombok.NoArgsConstructor;
 import org.springframework.stereotype.Service;
 
 @Service
-@AllArgsConstructor
-@NoArgsConstructor
-@Transactional
 public class TechnologyService {
+
 }
