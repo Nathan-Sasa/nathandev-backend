@@ -23,8 +23,8 @@ public class HomePageService {
 
     private final TechnologyService technologyService;
     private final MeService meService;
-    private MediaService mediaService;
-    private ProfileService profileService;
+    private final MediaService mediaService;
+    private final ProfileService profileService;
 
     public HeroResponse getHeroResponse(Language language) {
 
@@ -54,7 +54,8 @@ public class HomePageService {
                 me.bio(),
                 profile.title(),
                 me.status(),
-                me.salutation()
+                me.salutation(),
+                me.avatar()
         );
 
         return new HeroResponse(

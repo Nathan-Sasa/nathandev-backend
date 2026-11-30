@@ -9,6 +9,7 @@ public record MeResponse(
         String pseudo,
         String bio,
         Available status,
-        String salutation
+        String salutation,
+        String avatar
 ) {
 }

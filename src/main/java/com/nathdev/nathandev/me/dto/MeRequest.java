@@ -29,7 +29,6 @@ public record MeRequest(
         @Size(max = 250)
         String bioEn,
 
-        @NotBlank(message = "Status is required")
         Available status,
 
         @NotBlank(message = "Frenche salutation is required")
@@ -38,6 +37,8 @@ public record MeRequest(
 
         @NotBlank(message = "English salutation is required")
         @Size(max = 30)
-        String salutationEn
+        String salutationEn,
+
+        String avatar
 ) {
 }

@@ -10,4 +10,7 @@ public interface ProfileRepository extends JpaRepository<@NonNull Profile, @NonN
 
     Optional<Profile> findByViewHero(boolean viewHero);
 
+    boolean existsByTitleFrIgnoreCase(String titleFr);
+    boolean existsByTitleEnIgnoreCase(String name);
+    boolean existsBySlugIgnoreCase(String slug);
 }

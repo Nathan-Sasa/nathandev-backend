@@ -44,6 +44,8 @@ public class Me {
     @Column(name = "Salutation_en", length = 30, nullable = false)
     private String salutationEn;
 
+    private String avatar;
+
     private boolean feature;
 
     protected Me() {
@@ -58,7 +60,9 @@ public class Me {
             String bioEn,
             Available status,
             String salutationFr,
-            String salutationEn
+            String salutationEn,
+            String avatar,
+            boolean feature
     ){
         this.name = name;
         this.lastName = lastName;
@@ -69,6 +73,8 @@ public class Me {
         this.status = status;
         this.salutationFr = salutationFr;
         this.salutationEn = salutationEn;
+        this.avatar = avatar;
+        this.feature = feature;
     }
 
     public void update(Me me){
@@ -81,6 +87,7 @@ public class Me {
         this.status = me.status;
         this.salutationFr = me.salutationFr;
         this.salutationEn = me.salutationEn;
+        this.avatar = me.avatar;
         this.feature = me.feature;
     }
 

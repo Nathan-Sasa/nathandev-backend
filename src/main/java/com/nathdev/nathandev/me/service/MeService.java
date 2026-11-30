@@ -1,7 +1,9 @@
 package com.nathdev.nathandev.me.service;
 
+import com.nathdev.nathandev.common.enums.Available;
 import com.nathdev.nathandev.common.enums.Language;
 import com.nathdev.nathandev.common.exceptions.classes.RequestNotValidException;
+import com.nathdev.nathandev.common.exceptions.classes.ResourceNotFoundException;
 import com.nathdev.nathandev.me.dto.MeRequest;
 import com.nathdev.nathandev.me.dto.MeResponse;
 import com.nathdev.nathandev.me.entity.Me;
@@ -32,9 +34,13 @@ public class MeService {
                 request.pseudo(),
                 request.bioFr(),
                 request.bioEn(),
-                request.status(),
+                request.status() == Available.AVAILABLE
+                        ? request.status()
+                        : Available.UNAVAILABLE,
                 request.salutationFr(),
-                request.salutationEn()
+                request.salutationEn(),
+                request.avatar(),
+                true
         );
 
         Me savedBio =  meRepository.save(bio);
@@ -45,7 +51,7 @@ public class MeService {
     public MeResponse getMe(Language language) {
 
         Me me = meRepository.findByFeature(true)
-                .orElseThrow(() -> new RequestNotValidException("Informations on feature not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Informations on feature not found"));
 
         return toResponse(me, language);
     }
@@ -58,13 +64,18 @@ public class MeService {
                 bio.getLastName(),
                 bio.getFullName(),
                 bio.getPseudo(),
+
                 lang == Language.FR
                         ? bio.getBioFr()
                         : bio.getBioEn(),
+
                 bio.getStatus(),
+
                 lang == Language.FR
                         ? bio.getSalutationFr()
-                        : bio.getSalutationEn()
+                        : bio.getSalutationEn(),
+
+                bio.getAvatar()
 
         );
     }
@@ -77,7 +88,7 @@ public class MeService {
         Optional<Me> currentMeFeature = meRepository.findByFeature(true);
 
         if (currentMeFeature.isPresent()) {
-            currentMeFeature.get().setFeature(false);
+            currentMeFeature.ifPresent(me -> {me.setFeature(false);});
             meRepository.save(currentMeFeature.get());
         };
     }

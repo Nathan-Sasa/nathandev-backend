@@ -10,6 +10,7 @@ public record BioHomePageResponse(
         String bio,
         String title,
         Available status,
-        String salutation
+        String salutation,
+        String avatar
 ) {
 }
